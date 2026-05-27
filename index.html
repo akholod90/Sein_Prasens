@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Немецкий язык: глагол SEIN | Интерактивные задания</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8EC;  /* light milky cream */
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            color: #2C2C2C;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1E3A5F;
+            border-left: 6px solid #E5A93D;
+            padding-left: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subhead {
+            color: #2C2C2C;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #E5A93D;
+            display: inline-block;
+            padding-bottom: 6px;
+        }
+
+        .task-section {
+            background: rgba(255, 248, 236, 0.7);
+            border-radius: 28px;
+            padding: 1.6rem 1.8rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(229, 169, 61, 0.25);
+            transition: box-shadow 0.2s;
+        }
+
+        .task-section:hover {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+        }
+
+        .task-title {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #1E3A5F;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .task-title span {
+            background: #E5A93D;
+            color: #1E3A5F;
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 60px;
+        }
+
+        .task-desc {
+            color: #4a5568;
+            margin-bottom: 1.6rem;
+            font-size: 0.95rem;
+            border-left: 3px solid #C44B3C;
+            padding-left: 14px;
+            background: #FFF8EC;
+        }
+
+        .questions-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .card-item {
+            background: white;
+            border-radius: 20px;
+            padding: 1rem 1.4rem;
+            border: 1px solid #F0E2CD;
+            transition: all 0.2s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .card-item:hover {
+            border-color: #E5A93D;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: #1E3A5F;
+            background: #FFF8EC;
+            padding: 0.5rem 0.8rem;
+            border-radius: 16px;
+            display: inline-block;
+            width: auto;
+        }
+
+        .btn-answer {
+            background-color: #E5A93D;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1E3A5F;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 6px;
+            margin-bottom: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.3px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .btn-answer:hover {
+            background-color: #C44B3C;
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(196, 75, 60, 0.2);
+        }
+
+        .btn-answer:active {
+            transform: translateY(1px);
+        }
+
+        .answer-box {
+            display: none;
+            background: #FFF8EC;
+            border-left: 4px solid #C44B3C;
+            padding: 0.8rem 1rem;
+            margin-top: 0.9rem;
+            border-radius: 16px;
+            font-size: 1rem;
+            color: #2C2C2C;
+            font-weight: 500;
+            word-break: break-word;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .answer-box strong {
+            color: #1E3A5F;
+            font-weight: 700;
+        }
+
+        .german-word {
+            font-weight: 600;
+            color: #1E3A5F;
+            background: #FFF0DF;
+            padding: 0.1rem 0.4rem;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .mini-dict {
+            background: #FFF8EC;
+            border: 1px solid #E5A93D;
+            border-radius: 24px;
+            padding: 1rem 1.5rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .mini-dict h4 {
+            color: #1E3A5F;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dict-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .dict-item {
+            background: #FFF0DF;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid #E5A93D40;
+            font-size: 0.8rem;
+            color: #2C2C2C;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1.2rem;
+            }
+            .task-section {
+                padding: 1.2rem;
+            }
+            .task-title {
+                font-size: 1.4rem;
+            }
+            .question-text {
+                font-size: 1rem;
+            }
+            .btn-answer {
+                padding: 6px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📘 Глагол <span class="german-word">sein</span> (быть, находиться)</h1>
+    <div class="subhead">Настоящее время — спряжение и упражнения</div>
+
+    <!-- ЗАДАНИЕ 1: Вставь правильную форму sein -->
+    <div class="task-section">
+        <div class="task-title">
+            <span>1</span> Вставь правильную форму <span class="german-word">sein</span> (bin, bist, ist, sind, seid)
+        </div>
+        <div class="task-desc">
+            Выбери подходящую форму глагола-связки. Нажми на кнопку, чтобы проверить себя.
+        </div>
+        <div class="questions-grid">
+            <div class="card-item">
+                <div class="question-text">a) Ich ______ müde. (усталый)</div>
+                <button class="btn-answer" data-target="ans-sein1a">🔎 Показать ответ</button>
+                <div id="ans-sein1a" class="answer-box"><strong>✅ Правильная форма:</strong> <span class="german-word">bin</span><br>→ Ich <strong>bin</strong> müde.</div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">b) Du ______ mein Freund.</div>
+                <button class="btn-answer" data-target="ans-sein1b">🔎 Показать ответ</button>
+                <div id="ans-sein1b" class="answer-box"><strong>✅ Правильная форма:</strong> <span class="german-word">bist</span><br>→ Du <strong>bist</strong> mein Freund.</div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">c) Er ______ zu Hause. (дома)</div>
+                <button class="btn-answer" data-target="ans-sein1c">🔎 Показать ответ</button>
+                <div id="ans-sein1c" class="answer-box"><strong>✅ Правильная форма:</strong> <span class="german-word">ist</span><br>→ Er <strong>ist</strong> zu Hause.</div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">d) Wir ______ fertig.</div>
+                <button class="btn-answer" data-target="ans-sein1d">🔎 Показать ответ</button>
+                <div id="ans-sein1d" class="answer-box"><strong>✅ Правильная форма:</strong> <span class="german-word">sind</span><br>→ Wir <strong>sind</strong> fertig.</div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">e) Ihr ______ nett.</div>
+                <button class="btn-answer" data-target="ans-sein1e">🔎 Показать ответ</button>
+                <div id="ans-sein1e" class="answer-box"><strong>✅ Правильная форма:</strong> <span class="german-word">seid</span><br>→ Ihr <strong>seid</strong> nett.</div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">f) Sie (она) ______ schön.</div>
+                <button class="btn-answer" data-target="ans-sein1f">🔎 Показать ответ</button>
+                <div id="ans-sein1f" class="answer-box"><strong>✅ Правильная форма:</strong> <span class="german-word">ist</span><br>→ Sie <strong>ist</strong> schön.</div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">g) Sie (они) ______ laut.</div>
+                <button class="btn-answer" data-target="ans-sein1g">🔎 Показать ответ</button>
+                <div id="ans-sein1g" class="answer-box"><strong>✅ Правильная форма:</strong> <span class="german-word">sind</span><br>→ Sie <strong>sind</strong> laut.</div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">h) ______ Sie (Вы) Student?</div>
+                <button class="btn-answer" data-target="ans-sein1h">🔎 Показать ответ</button>
+                <div id="ans-sein1h" class="answer-box"><strong>✅ Правильная форма:</strong> <span class="german-word">Sind</span> (с заглавной в начале вопроса)<br>→ <strong>Sind</strong> Sie Student?</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 2: Составь предложения, соединив части -->
+    <div class="task-section">
+        <div class="task-title">
+            <span>2</span> Составь предложения, соединив части
+        </div>
+        <div class="task-desc">
+            Подбери к каждому местоимению правильное продолжение. Нажми на кнопку, чтобы увидеть все верные пары.
+        </div>
+        <div class="questions-grid">
+            <div class="card-item">
+                <div class="question-text">📌 Ich &nbsp;&nbsp;&nbsp;&nbsp; a) bist hier.<br>📌 Du &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) sind fertig.<br>📌 Er &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; c) bin Student.<br>📌 Wir &nbsp;&nbsp;&nbsp;&nbsp; d) seid nett.<br>📌 Ihr &nbsp;&nbsp;&nbsp;&nbsp; e) ist kalt.</div>
+                <button class="btn-answer" data-target="ans-match2">🔗 Показать правильные пары</button>
+                <div id="ans-match2" class="answer-box">
+                    <strong>✅ Верные сочетания:</strong><br>
+                    • Ich → <span class="german-word">c) bin Student</span>   (Ich bin Student.)<br>
+                    • Du  → <span class="german-word">a) bist hier</span>     (Du bist hier.)<br>
+                    • Er  → <span class="german-word">e) ist kalt</span>      (Er ist kalt.)<br>
+                    • Wir → <span class="german-word">b) sind fertig</span>   (Wir sind fertig.)<br>
+                    • Ihr → <span class="german-word">d) seid nett</span>     (Ihr seid nett.)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 3: Переведи на немецкий -->
+    <div class="task-section">
+        <div class="task-title">
+            <span>3</span> Переведи на немецкий (используй <span class="german-word">sein</span> в нужной форме)
+        </div>
+        <div class="task-desc">
+            Напиши полное предложение. Нажми кнопку, чтобы сверить с правильным переводом.
+        </div>
+        <div class="questions-grid">
+            <div class="card-item">
+                <div class="question-text">a) Я здесь. → __________________</div>
+                <button class="btn-answer" data-target="ans-trans3a">🌐 Показать перевод</button>
+                <div id="ans-trans3a" class="answer-box"><strong>✅ Правильный перевод:</strong> <span class="german-word">Ich bin hier.</span></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">b) Ты мой друг. → __________________</div>
+                <button class="btn-answer" data-target="ans-trans3b">🌐 Показать перевод</button>
+                <div id="ans-trans3b" class="answer-box"><strong>✅ Правильный перевод:</strong> <span class="german-word">Du bist mein Freund.</span></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">c) Мы готовы. → __________________</div>
+                <button class="btn-answer" data-target="ans-trans3c">🌐 Показать перевод</button>
+                <div id="ans-trans3c" class="answer-box"><strong>✅ Правильный перевод:</strong> <span class="german-word">Wir sind fertig.</span></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">d) Вы (группа друзей) громкие. → __________________</div>
+                <button class="btn-answer" data-target="ans-trans3d">🌐 Показать перевод</button>
+                <div id="ans-trans3d" class="answer-box"><strong>✅ Правильный перевод:</strong> <span class="german-word">Ihr seid laut.</span></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">e) Госпожа Шмидт, Вы усталая? → Frau Schmidt, ______ müde?</div>
+                <button class="btn-answer" data-target="ans-trans3e">🌐 Показать перевод</button>
+                <div id="ans-trans3e" class="answer-box"><strong>✅ Правильный перевод:</strong> <span class="german-word">Frau Schmidt, <strong>sind Sie</strong> müde?</span><br>(вежливая форма <strong>Sie</strong> → <strong>sind</strong>)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Словарик -->
+    <div class="mini-dict">
+        <h4>📖 Маленький словарик (к упражнениям)</h4>
+        <div class="dict-grid">
+            <span class="dict-item">hier — здесь</span>
+            <span class="dict-item">mein Freund — мой друг</span>
+            <span class="dict-item">Student — студент</span>
+            <span class="dict-item">schön — красивый</span>
+            <span class="dict-item">kalt — холодный</span>
+            <span class="dict-item">fertig — готов</span>
+            <span class="dict-item">laut — громкий</span>
+            <span class="dict-item">nett — милый</span>
+            <span class="dict-item">müde — усталый</span>
+            <span class="dict-item">zu Hause — дома</span>
+        </div>
+    </div>
+
+    <footer>
+        ✨ Нажимай на любую кнопку, чтобы проверить себя. Ответы появляются только по клику.
+    </footer>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Все кнопки .btn-answer переключают видимость связанного блока ответа
+        const buttons = document.querySelectorAll('.btn-answer');
+        
+        buttons.forEach(button => {
+            button.addEventListener('click', function(event) {
+                event.preventDefault();
+                const targetId = this.getAttribute('data-target');
+                if (targetId) {
+                    const answerDiv = document.getElementById(targetId);
+                    if (answerDiv) {
+                        if (answerDiv.style.display === 'none' || answerDiv.style.display === '') {
+                            answerDiv.style.display = 'block';
+                        } else {
+                            answerDiv.style.display = 'none';
+                        }
+                    }
+                } else {
+                    // fallback: ищем следующий элемент .answer-box
+                    const nextAnswer = this.nextElementSibling;
+                    if (nextAnswer && nextAnswer.classList.contains('answer-box')) {
+                        if (nextAnswer.style.display === 'none' || nextAnswer.style.display === '') {
+                            nextAnswer.style.display = 'block';
+                        } else {
+                            nextAnswer.style.display = 'none';
+                        }
+                    }
+                }
+            });
+        });
+
+        // Изначально все ответы скрыты
+        const allAnswers = document.querySelectorAll('.answer-box');
+        allAnswers.forEach(answer => {
+            answer.style.display = 'none';
+        });
+    });
+</script>
+</body>
+</html>
